@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGASKA - Paskibra Gala Taksaka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c41e3a;
+            --secondary: #1a1a2e;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .logo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .loading-text {
+            color: var(--white);
+            font-size: 24px;
+            margin-top: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .loading-bar {
+            width: 250px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            background: var(--gold);
+            animation: loading 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center no-repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+
+        /* Struktur Organisasi */
+        .org-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .org-tab {
+            padding: 12px 30px;
+            background: var(--light-gray);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .org-tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .org-content {
+            display: none;
+        }
+
+        .org-content.active {
+            display: block;
+        }
+
+        .org-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .org-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .org-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .org-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .org-card p {
+            color: #666;
+        }
+
+        /* Prestasi */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-card h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary);
+                flex-direction: column;
+                padding: 1rem;
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .org-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="logo-container">
+            <div class="logo-placeholder"><img src="https://files.catbox.moe/2amvxp.png" alt="Logo PAGASKA">
+            </div>
+        </div>
+        <div class="loading-text">PASKIBRA GALA TAKSAKA</div>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="nav-logo">🐉 PAGASKA</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#history">Sejarah</a></li>
+                <li><a href="#structure">Struktur</a></li>
+                <li><a href="#achievements">Prestasi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>PAGASKA</h1>
+            <p>Paskibra Gala Taksaka<br>SMK Negeri 5 Kota Madiun</p>
+            <a href="#about" class="btn">Selengkapnya</a>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="about">
+        <h2>Tentang PAGASKA</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>PAGASKA (Paskibra Gala Taksaka)</strong> adalah ekstrakurikuler Paskibra dari SMK Negeri 5 Kota Madiun yang berdedikasi dalam melatih kedisiplinan, kepemimpinan, dan nasionalisme.</p>
+                <p>Kami fokus pada pelatihan baris-berbaris, pengibaran bendera, dan pembentukan karakter siswa yang berintegritas tinggi serta memiliki jiwa patriotisme.</p>
+                <p>PAGASKA telah mengikuti berbagai kompetisi LKBB (Lomba Ketangkasan Baris Berbaris).</p>
+            </div>
+            <div class="about-img">
+                <img src="https://files.catbox.moe/2amvxp.png" alt="Logo PAGASKA">
+                </div>
+        </div>
+    </section>
+
+    <!-- Sejarah -->
+    <section id="history">
+        <h2>Sejarah PAGASKA</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2022 - Awal Perjalanan</h3>
+                    <p>PAGASKA didirikan sebagai ekstrakurikuler Paskibra di SMK Negeri 5 Kota Madiun. Pada tahun yang sama, mengikuti lomba LKBB pertama kali di tingkat Provinsi di Gor Lila Bhuana pada 16 Desember 2022.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2024 - Pengembangan</h3>
+                    <p>PAGASKA terus berkembang dengan mengikuti berbagai kegiatan dan pelatihan. Berpartisipasi dalam kegiatan PERSARI dan pelantikan Pramuka Penegak bersama ekstra pramuka sekolah.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2024 - Prestasi Kecamatan</h3>
+                    <p>10 siswa PAGASKA berhasil terpilih untuk berpartisipasi dalam penurunan bendera Merah Putih di Kecamatan Dalung pada 17 Agustus 2024 di Lapangan Binaraga Dalung.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur Organisasi -->
+    <section id="structure">
+        <h2>Struktur Organisasi</h2>
+        <div class="org-tabs">
+            <button class="org-tab active" onclick="showGen(1)">Generasi 1</button>
+            <button class="org-tab" onclick="showGen(2)">Generasi 2</button>
+            <button class="org-tab" onclick="showGen(3)">Generasi 3</button>
+        </div>
+
+        <div class="org-content active" id="gen1">
+            <div class="org-grid">
+                <div class="org-card">
+                    <h4>Pembina</h4>
+                    <p>Bapak Dapa Putra</p>
+                </div>
+                <div class="org-card">
+                    <h4>Ketua</h4>
+                    <p>[Nama Ketua Gen 1]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Wakil Ketua</h4>
+                    <p>[Nama Wakil Gen 1]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Sekretaris</h4>
+                    <p>[Nama Sekretaris Gen 1]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="org-content" id="gen2">
+            <div class="org-grid">
+                <div class="org-card">
+                    <h4>Pembina</h4>
+                    <p>Bapak Dapa Putra</p>
+                </div>
+                <div class="org-card">
+                    <h4>Ketua</h4>
+                    <p>[Nama Ketua Gen 2]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Wakil Ketua</h4>
+                    <p>[Nama Wakil Gen 2]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Sekretaris</h4>
+                    <p>[Nama Sekretaris Gen 2]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="org-content" id="gen3">
+            <div class="org-grid">
+                <div class="org-card">
+                    <h4>Pembina</h4>
+                    <p>Bapak Yulva Romhida</p>
+                </div><br>
+                <div class="org-card">
+                    <h4>Ketua</h4>
+                    <p>[Muhammad Afrizal]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Wakil Ketua</h4>
+                    <p>[Fatimah Az-Zahra]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Sekretaris 1</h4>
+                    <p>[Nazuwa]</p>
+                </div>
+                <div class="org-card">
+                    <h4>Sekretaris 2</h4>
+                    <p>[Asyifa]</p>
+                </div>
+                <div class="org-card">
+                    <h4>DTP</h4>
+                    <p>[Yoga Prasetyo]</p>
+                </div>
+                <div class="org-card">
+                    <h4>DTP</h4>
+                    <p>[Lelly Anggraini]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi -->
+    <section id="achievements">
+        <h2>Prestasi PAGASKA</h2>
+        <div class="achievement-grid">
+            <div class="achievement-card">
+                <h3>🏆 LKBB Tingkat Provinsi 2022</h3>
+                <p>Partisipasi pertama kali dalam Lomba Ketangkasan Baris Berbaris Tingkat Provinsi di Gor Lila Bhuana</p>
+            </div>
+            <div class="achievement-card">
+                <h3>🎖️ Penurunan Bendera Kecamatan 2024</h3>
+                <p>10 anggota terpilih untuk berpartisipasi dalam upacara penurunan bendera di Kecamatan Dalung</p>
+            </div>
+            <div class="achievement-card">
+                <h3>⭐ Pembinaan Berkelanjutan</h3>
+                <p>Aktif dalam berbagai kegiatan sekolah dan pelatihan bersama Pramuka</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/pagaska_/" target="_blank">📱 Instagram</a>
+            <a href="https://www.youtube.com/pagaskasmkn5madiun" target="_blank">▶️ YouTube</a>
+                        <a href="https://www.tiktok.com/gala.taksaka" target="_blank">📱 TikTok</a>
+            <a href="https://www.smkn5madiun.sch.id" target="_blank">🌐 Website Sekolah</a>
+        </div>
+        <p>&copy; 2024 PAGASKA - Paskibra Gala Taksaka. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-screen').classList.add('fade-out');
+                setTimeout(function() {
+                    document.getElementById('loading-screen').style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Struktur Organisasi Tabs
+        function showGen(gen) {
+            // Hide all contents
+            document.querySelectorAll('.org-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Remove active class from all tabs
+            document.querySelectorAll('.org-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Show selected content
+            document.getElementById('gen' + gen).classList.add('active');
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
